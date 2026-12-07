@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project 1001 | Telkom Akses</title>
+
+    <link rel="stylesheet" href="css/style.css?v=20261201-2">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="main-header">
+
+        <div class="header-container">
+
+            <a href="index.html" class="logo">
+                <img
+                    src="assets/images/logo-telkomakses.png"
+                    alt="Logo Telkom Akses"
+                >
+            </a>
+
+            <div class="header-right">
+
+                <!-- LOGIN PESERTA -->
+                <a
+                    href="#"
+                    class="login-link"
+                    id="open-login-modal"
+                >
+                    Login
+                </a>
+
+                <!-- LOGIN ADMIN -->
+                <a
+                    href="#"
+                    class="login-link"
+                    id="open-admin-modal"
+                >
+                    Admin
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= HERO BANNER ================= -->
+    <section class="hero-section" id="home">
+
+        <div class="hero-content">
+
+            <h1>PROJECT 1001</h1>
+
+            <h2>
+                Fiber Optic Technology Learning Platform
+            </h2>
+
+            <div class="hero-line"></div>
+
+            <p>
+                Discover Fiber Optic Technology and explore
+                the telecommunications infrastructure of
+                PT Telkom Akses through an interactive
+                learning experience.
+            </p>
+
+            <a href="#about" class="learn-button">
+                LEARN MORE
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ABOUT US ================= -->
+    <section class="about-section" id="about">
+
+        <div class="about-container">
+
+            <span class="about-label">
+                ABOUT US
+            </span>
+
+            <h2>PT Telkom Akses</h2>
+
+            <div class="about-line"></div>
+
+            <p>
+                PT Telkom Akses merupakan perusahaan yang bergerak
+                dalam pembangunan, pengelolaan, dan pemeliharaan
+                infrastruktur jaringan akses telekomunikasi.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= POPUP LOGIN PESERTA ================= -->
+    <div
+        class="login-modal participant-login-modal"
+        id="login-modal"
+        aria-hidden="true"
+    >
+
+        <div
+            class="login-modal-content participant-modal-content"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-title"
+        >
+
+            <!-- TOMBOL TUTUP -->
+            <button
+                type="button"
+                class="close-modal"
+                id="close-login-modal"
+                aria-label="Tutup popup"
+            >
+                &times;
+            </button>
+
+            <p class="quiz-tag">PROJECT 1001 <span>|</span> KUIS</p>
+
+            <h2 id="modal-title">
+                Gabung Kuis
+            </h2>
+
+            <p class="modal-subtitle">
+                Isi nama dan kode permainan untuk mulai.
+            </p>
+
+            <!-- FORM LOGIN PESERTA -->
+            <form id="participant-login-form">
+
+                <div class="modal-form-group">
+
+                    <label for="participant-name">
+                        Nama Lengkap
+                    </label>
+
+                    <input
+                        type="text"
+                        id="participant-name"
+                        name="participant_name"
+                        placeholder="Masukkan nama lengkap"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+                <div class="modal-form-group">
+
+                    <label for="game-code">
+                        Kode Permainan
+                    </label>
+
+                    <input
+                        type="text"
+                        id="game-code"
+                        name="game_code"
+                        placeholder="Masukkan kode kuis"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <div
+                        id="login-error"
+                        class="login-error"
+                        role="alert"
+                        aria-live="polite"
+                    ></div>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="join-game-button"
+                >
+                    JOIN
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Popup kode Admin -->
+    <div class="login-modal" id="admin-modal" aria-hidden="true">
+        <div class="login-modal-content" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+            <button type="button" class="close-modal" id="close-admin-modal" aria-label="Tutup popup">&times;</button>
+            <h2 id="admin-modal-title">ADMIN</h2>
+            <p class="modal-subtitle">Masukkan kode Admin untuk melanjutkan</p>
+            <form id="admin-code-form">
+                <div class="modal-form-group">
+                    <label for="admin-code">Kode Admin</label>
+                    <input type="password" id="admin-code" name="admin_code" placeholder="Masukkan kode Admin" required autocomplete="current-password">
+                    <div id="admin-error" class="login-error" role="alert" aria-live="polite"></div>
+                </div>
+                <button type="submit" class="join-game-button">MASUK ADMIN</button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <!-- Popup Login Peserta -->
+    <script src="js/login-modal.js"></script>
+
+</body>
+
+</html>

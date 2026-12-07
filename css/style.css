@@ -1,0 +1,1239 @@
+
+/* =========================================
+   PROJECT 1001 - TELKOM AKSES
+   MAIN STYLESHEET
+========================================= */
+
+
+/* =========================================
+   1. RESET DAN DASAR
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background: #ffffff;
+    color: #222222;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================================
+   2. HEADER
+========================================= */
+
+.main-header {
+    position: relative;
+    z-index: 100;
+
+    width: 100%;
+    height: 90px;
+
+    background: #ffffff;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.header-container {
+    width: 92%;
+    max-width: 1500px;
+    height: 100%;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+}
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo img {
+    display: block;
+
+    width: 250px;
+    height: 75px;
+
+    object-fit: contain;
+    object-position: left center;
+}
+
+/* HEADER RIGHT */
+
+.header-right {
+    margin-left: auto;
+
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+/* SEARCH BUTTON */
+
+.search-button {
+    width: 28px;
+    height: 28px;
+
+    border: none;
+    background: transparent;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+}
+
+.search-button svg {
+    width: 25px;
+    height: 25px;
+
+    fill: none;
+    stroke: #222222;
+    stroke-width: 2;
+
+    transition: 0.3s ease;
+}
+
+.search-button:hover svg {
+    stroke: #D71920;
+}
+
+/* DIVIDER */
+
+.header-divider {
+    width: 1px;
+    height: 22px;
+
+    background: #dddddd;
+}
+
+/* LOGIN LINK */
+
+.login-link {
+    color: #333333;
+    text-decoration: none;
+
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+
+    transition: color 0.3s ease;
+}
+
+.login-link:hover {
+    color: #D71920;
+}
+
+
+/* =========================================
+   3. HERO BANNER
+========================================= */
+
+.hero-section {
+    position: relative;
+
+    width: 100%;
+    min-height: 650px;
+
+    padding: 60px 20px;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(65, 0, 18, 0.68),
+            rgba(169, 0, 32, 0.55),
+            rgba(215, 25, 32, 0.42)
+        ),
+        url('../assets/images/latar_logo.png');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    color: #ffffff;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+
+    width: 90%;
+    max-width: 800px;
+
+    margin: auto;
+}
+
+/* JUDUL */
+
+.hero-content h1 {
+    margin-bottom: 15px;
+
+    font-size: 76px;
+    font-weight: 300;
+
+    letter-spacing: 2px;
+    line-height: 1.2;
+}
+
+/* SUBJUDUL */
+
+.hero-content h2 {
+    margin-bottom: 25px;
+
+    font-size: 27px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+/* GARIS MERAH */
+
+.hero-line {
+    width: 95px;
+    height: 3px;
+
+    margin: 0 auto 25px;
+
+    background: #ed1c24;
+}
+
+/* DESKRIPSI */
+
+.hero-content p {
+    max-width: 570px;
+
+    margin: auto;
+
+    color: #ffffff;
+
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* BUTTON LEARN MORE */
+
+.learn-button {
+    display: inline-block;
+
+    margin-top: 35px;
+    padding: 14px 40px;
+
+    border: 1px solid #ffffff;
+
+    color: #ffffff;
+    background: transparent;
+
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    transition: all 0.3s ease;
+}
+
+.learn-button:hover {
+    background: #ffffff;
+    color: #A90020;
+
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   4. ABOUT US
+========================================= */
+
+.about-section {
+    width: 100%;
+    padding: 65px 20px 80px;
+    background: #ffffff;
+}
+
+.about-container {
+    max-width: 1000px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-label {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: #D71920;
+
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.about-container h2 {
+    color: #20202b;
+
+    font-size: 42px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.about-line {
+    width: 95px;
+    height: 3px;
+
+    margin: 18px auto 22px;
+
+    background: #D71920;
+}
+
+.about-container p {
+    max-width: 850px;
+
+    margin: auto;
+
+    color: #62626b;
+
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   5. POPUP LOGIN PESERTA
+   MODERN TELKOM AKSES DESIGN
+========================================= */
+
+.login-modal {
+    position: fixed;
+    inset: 0;
+
+    z-index: 99999;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    padding: 25px;
+
+    background: rgba(55, 0, 15, 0.68);
+
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+
+    overflow-y: auto;
+}
+
+/* POPUP AKTIF */
+
+.login-modal.active {
+    display: flex;
+}
+
+/* KOTAK POPUP */
+
+.login-modal-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 480px;
+
+    padding: 48px 42px 40px;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff 0%,
+        #fffafa 65%,
+        #fff0f1 100%
+    );
+
+    border: 1px solid rgba(215, 25, 32, 0.12);
+    border-radius: 20px;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.25),
+        0 5px 25px rgba(215, 25, 32, 0.12);
+
+    animation: popupShow 0.35s ease;
+}
+
+/* AKSEN MERAH BAGIAN ATAS */
+
+.login-modal-content::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 8px;
+
+    background: linear-gradient(
+        90deg,
+        #680018,
+        #A90020,
+        #D71920,
+        #F04452
+    );
+}
+
+/* DEKORASI LINGKARAN */
+
+.login-modal-content::after {
+    content: "";
+
+    position: absolute;
+    top: -85px;
+    right: -75px;
+
+    width: 190px;
+    height: 190px;
+
+    border-radius: 50%;
+
+    background: rgba(215, 25, 32, 0.045);
+
+    pointer-events: none;
+}
+
+/* ANIMASI POPUP */
+
+@keyframes popupShow {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* TOMBOL CLOSE */
+
+.close-modal {
+    position: absolute;
+    top: 17px;
+    right: 20px;
+
+    z-index: 2;
+
+    width: 35px;
+    height: 35px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #fff0f1;
+    color: #A90020;
+
+    font-size: 25px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.close-modal:hover {
+    background: #D71920;
+    color: #ffffff;
+
+    transform: rotate(90deg);
+}
+
+/* JUDUL POPUP */
+
+.login-modal-content h2 {
+    position: relative;
+    z-index: 1;
+
+    margin-bottom: 10px;
+
+    color: #A90020;
+
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    text-align: center;
+}
+
+/* SUBTITLE */
+
+.modal-subtitle {
+    position: relative;
+    z-index: 1;
+
+    margin-bottom: 32px;
+
+    color: #777777;
+
+    font-size: 14px;
+    text-align: center;
+}
+
+/* GARIS DEKORASI */
+
+.modal-subtitle::after {
+    content: "";
+
+    display: block;
+
+    width: 65px;
+    height: 3px;
+
+    margin: 16px auto 0;
+
+    border-radius: 5px;
+
+    background: #D71920;
+}
+
+/* FORM GROUP */
+
+.modal-form-group {
+    position: relative;
+    z-index: 1;
+
+    margin-bottom: 23px;
+}
+
+/* LABEL INPUT */
+
+.modal-form-group label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: #333333;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* INPUT */
+
+.modal-form-group input {
+    display: block;
+
+    width: 100%;
+    height: 52px;
+
+    padding: 0 16px;
+
+    border: 1px solid #e3d6d8;
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+    color: #333333;
+
+    font-size: 14px;
+
+    transition: 0.3s ease;
+}
+
+/* PLACEHOLDER */
+
+.modal-form-group input::placeholder {
+    color: #aaaaaa;
+}
+
+/* INPUT FOCUS */
+
+.modal-form-group input:focus {
+    border-color: #D71920;
+
+    background: #fffafa;
+
+    box-shadow:
+        0 0 0 4px rgba(215, 25, 32, 0.09);
+}
+
+/* BUTTON JOIN */
+
+.join-game-button {
+    position: relative;
+    z-index: 1;
+
+    display: block;
+
+    width: 100%;
+    height: 54px;
+
+    margin-top: 30px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: linear-gradient(
+        110deg,
+        #A90020,
+        #D71920,
+        #ED2939
+    );
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 7px 18px rgba(169, 0, 32, 0.22);
+
+    transition: all 0.3s ease;
+}
+
+.join-game-button:hover {
+    background: linear-gradient(
+        110deg,
+        #800019,
+        #B90025,
+        #D71920
+    );
+
+    box-shadow:
+        0 10px 25px rgba(169, 0, 32, 0.30);
+
+    transform: translateY(-3px);
+}
+
+.join-game-button:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   6. RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+    .main-header {
+        height: 75px;
+    }
+
+    .header-container {
+        width: 94%;
+    }
+
+    .logo img {
+        width: 175px;
+        height: 65px;
+    }
+
+    .header-right {
+        gap: 15px;
+    }
+
+    .login-link {
+        font-size: 14px;
+    }
+
+    /* HERO */
+
+    .hero-section {
+        min-height: 520px;
+        padding: 50px 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 50px;
+    }
+
+    .hero-content h2 {
+        font-size: 21px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    /* ABOUT */
+
+    .about-section {
+        padding: 55px 20px 65px;
+    }
+
+    .about-container h2 {
+        font-size: 34px;
+    }
+
+    .about-container p {
+        font-size: 15px;
+    }
+
+    /* POPUP */
+
+    .login-modal-content {
+        max-width: 450px;
+        padding: 45px 35px 35px;
+    }
+}
+
+
+/* =========================================
+   7. RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    /* HEADER */
+
+    .main-header {
+        height: 70px;
+    }
+
+    .header-container {
+        width: 94%;
+    }
+
+    .logo img {
+        width: 135px;
+        height: 60px;
+    }
+
+    .header-right {
+        gap: 9px;
+    }
+
+    .search-button {
+        width: 23px;
+        height: 23px;
+    }
+
+    .search-button svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .header-divider {
+        height: 18px;
+    }
+
+    .login-link {
+        font-size: 11px;
+    }
+
+    /* HERO */
+
+    .hero-section {
+        min-height: 480px;
+        padding: 45px 18px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+        letter-spacing: 1px;
+    }
+
+    .hero-content h2 {
+        font-size: 17px;
+        margin-bottom: 20px;
+    }
+
+    .hero-line {
+        width: 75px;
+        margin-bottom: 20px;
+    }
+
+    .hero-content p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .learn-button {
+        margin-top: 27px;
+        padding: 12px 28px;
+        font-size: 11px;
+    }
+
+    /* ABOUT */
+
+    .about-section {
+        padding: 45px 18px 55px;
+    }
+
+    .about-label {
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+
+    .about-container h2 {
+        font-size: 28px;
+    }
+
+    .about-line {
+        width: 75px;
+        margin: 15px auto 18px;
+    }
+
+    .about-container p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    /* POPUP */
+
+    .login-modal {
+        padding: 18px;
+        align-items: center;
+    }
+
+    .login-modal-content {
+        width: 100%;
+        max-width: 430px;
+
+        padding: 42px 25px 30px;
+
+        border-radius: 16px;
+    }
+
+    .login-modal-content h2 {
+        font-size: 25px;
+    }
+
+    .modal-subtitle {
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    .modal-form-group {
+        margin-bottom: 20px;
+    }
+
+    .modal-form-group label {
+        font-size: 13px;
+    }
+
+    .modal-form-group input {
+        height: 49px;
+        font-size: 13px;
+    }
+
+    .join-game-button {
+        height: 50px;
+        margin-top: 25px;
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================
+   8. RESPONSIVE HP KECIL
+========================================= */
+
+@media (max-width: 380px) {
+
+    .logo img {
+        width: 120px;
+    }
+
+    .header-right {
+        gap: 7px;
+    }
+
+    .login-link {
+        font-size: 10px;
+    }
+
+    .login-modal-content {
+        padding: 40px 20px 25px;
+    }
+
+    .login-modal-content h2 {
+        font-size: 22px;
+    }
+}
+
+
+/* =========================================
+   9. ACCESSIBILITY
+========================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid #D71920;
+    outline-offset: 3px;
+}
+
+/* MENGURANGI ANIMASI */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================
+   VALIDASI LOGIN PESERTA
+========================================= */
+
+.login-error {
+    display: none;
+
+    margin-top: 12px;
+    padding: 11px 14px;
+
+    background: #fff0f1;
+    border: 1px solid #f3b5b9;
+    border-radius: 7px;
+
+    color: #a90020;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.login-error.show {
+    display: block;
+}
+
+.login-error.success {
+    background: #ecfdf3;
+    border-color: #a6e3bc;
+    color: #176b37;
+}
+
+.join-game-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   PARTICIPANT JOIN: LEARNING ARENA
+========================================= */
+
+.participant-login-modal {
+    background: rgba(157, 16, 41, 0.76);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.participant-modal-content {
+    max-width: 520px;
+    padding: 38px 46px 42px;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 24px;
+    background: #fffdfc;
+    box-shadow: 0 32px 90px rgba(4, 10, 22, 0.42);
+}
+
+.participant-modal-content::before {
+    display: none;
+}
+
+.participant-modal-content::after {
+    top: -94px;
+    right: -64px;
+    width: 205px;
+    height: 205px;
+    border: 1px solid rgba(209, 24, 53, 0.08);
+    background: rgba(209, 24, 53, 0.025);
+}
+
+.modal-brand-mark {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: max-content;
+    margin-bottom: 28px;
+    color: #a30e2d;
+}
+
+.modal-brand-mark > span:first-child {
+    display: grid;
+    width: 43px;
+    height: 43px;
+    place-items: center;
+    border-radius: 13px 13px 13px 4px;
+    background: #ad1230;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 850;
+    letter-spacing: -1px;
+}
+
+.brand-mark-caption {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    line-height: 1.35;
+}
+
+.modal-eyebrow {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 7px;
+    color: #bd1838;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.65px;
+}
+
+.participant-modal-content h2 {
+    margin-bottom: 4px;
+    color: #182235;
+    font-size: 34px;
+    font-weight: 760;
+    letter-spacing: -1.3px;
+    text-align: left;
+}
+
+.participant-modal-content .modal-subtitle {
+    margin-bottom: 28px;
+    color: #778092;
+    font-size: 14px;
+    text-align: left;
+}
+
+.participant-modal-content .modal-subtitle::after {
+    display: none;
+}
+
+.participant-modal-content .modal-form-group {
+    margin-bottom: 19px;
+}
+
+.participant-modal-content .modal-form-group label {
+    margin-bottom: 8px;
+    color: #293347;
+    font-size: 13px;
+}
+
+.participant-modal-content .modal-form-group input {
+    height: 54px;
+    padding: 0 17px;
+    border-color: #e2e5eb;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.participant-modal-content .modal-form-group input:focus {
+    border-color: #c21b3b;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(194, 27, 59, 0.09);
+}
+
+.participant-modal-content .join-game-button {
+    height: 56px;
+    margin-top: 25px;
+    border-radius: 12px;
+    background: #b71334;
+    box-shadow: 0 10px 22px rgba(183, 19, 52, 0.2);
+    font-size: 13px;
+    letter-spacing: 1.7px;
+}
+
+.participant-modal-content .join-game-button:hover {
+    background: #94102b;
+    box-shadow: 0 13px 26px rgba(148, 16, 43, 0.25);
+}
+
+.participant-modal-content .close-modal {
+    top: 21px;
+    right: 22px;
+    width: 34px;
+    height: 34px;
+    background: #f5f2f2;
+    color: #687184;
+    font-size: 22px;
+}
+
+.participant-modal-content .close-modal:hover {
+    background: #b71334;
+    color: #fff;
+}
+
+@media (max-width: 480px) {
+    .participant-modal-content {
+        padding: 32px 25px 30px;
+        border-radius: 20px;
+    }
+
+    .modal-brand-mark {
+        margin-bottom: 23px;
+    }
+
+    .participant-modal-content h2 {
+        font-size: 30px;
+    }
+
+    .modal-eyebrow {
+        max-width: 230px;
+        font-size: 9px;
+        letter-spacing: 1.2px;
+    }
+}
+
+/* Simpler quiz entry screen */
+.participant-modal-content {
+    max-width: 460px;
+    padding: 42px 40px 38px;
+}
+
+.quiz-tag {
+    position: relative;
+    z-index: 1;
+    width: max-content;
+    margin: 0 auto 12px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: #fff0f2;
+    color: #a30e2d;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.quiz-tag span {
+    padding: 0 3px;
+    color: #ef5365;
+}
+
+.participant-modal-content h2 {
+    margin-bottom: 5px;
+    font-size: 32px;
+    letter-spacing: -0.8px;
+    text-align: center;
+}
+
+.participant-modal-content .modal-subtitle {
+    margin-bottom: 27px;
+    text-align: center;
+}
+
+.participant-modal-content .modal-subtitle::after {
+    display: block;
+    width: 42px;
+    height: 3px;
+    margin-top: 16px;
+}
+
+.participant-modal-content .modal-form-group input:focus-visible {
+    outline: none;
+}
+
+@media (max-width: 480px) {
+    .participant-modal-content {
+        padding: 36px 25px 30px;
+    }
+
+    .participant-modal-content h2 {
+        font-size: 29px;
+    }
+}
+
+/* Red translucent quiz card */
+.participant-modal-content::before {
+    content: none;
+    display: none;
+}
+
+.participant-modal-content {
+    background: rgba(164, 17, 48, 0.91);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #fff;
+    box-shadow: 0 28px 80px rgba(37, 0, 10, 0.32);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.participant-modal-content::after {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.participant-modal-content h2 {
+    color: #fff;
+}
+
+.participant-modal-content .modal-subtitle {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.participant-modal-content .modal-subtitle::after {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.participant-modal-content .modal-form-group label {
+    color: #fff;
+}
+
+.participant-modal-content .modal-form-group input {
+    border-color: rgba(255, 255, 255, 0.58);
+    background: rgba(255, 255, 255, 0.96);
+}
+
+.participant-modal-content .join-game-button {
+    border: 1px solid rgba(255, 255, 255, 0.68);
+    background: rgba(255, 255, 255, 0.13);
+    box-shadow: none;
+}
+
+.participant-modal-content .join-game-button:hover {
+    background: rgba(255, 255, 255, 0.24);
+    box-shadow: none;
+}
+
+.participant-modal-content .close-modal {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}
+
+.participant-modal-content .close-modal:hover {
+    background: #fff;
+    color: #a41130;
+}

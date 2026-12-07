@@ -1,0 +1,23 @@
+# Konfigurasi rahasia
+.env
+.env.*
+!.env.example
+config/database.php
+
+# File pengujian lokal
+test_db.php
+
+# Dependencies
+vendor/
+node_modules/
+
+# Editor
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
