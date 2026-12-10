@@ -1,0 +1,60 @@
+.strands {
+    width: 100%;
+    height: var(--strands-height);
+    pointer-events: none;
+    fill: none;
+    stroke-linecap: round;
+}
+
+.strands__core {
+    stroke: var(--core);
+    stroke-width: 15;
+}
+
+.strands__light {
+    stroke: var(--light);
+    stroke-width: 6;
+    stroke-dasharray: 5 45;
+    stroke-dashoffset: 5;
+    opacity: 0;
+
+    @media (prefers-reduced-motion: no-preference) {
+        opacity: 1;
+        animation: travel var(--light-pace) linear infinite;
+        animation-delay: var(--light-delay);
+    }
+}
+
+.strands [data-strand='1'] {
+    --core: var(--fiber-4);
+    --light: var(--paper);
+    --light-pace: 2.4s;
+    --light-delay: -0.4s;
+}
+
+.strands [data-strand='2'] {
+    --core: var(--paper);
+    --light: var(--fiber-1);
+    --light-pace: 3.1s;
+    --light-delay: -1.9s;
+}
+
+.strands [data-strand='3'] {
+    --core: var(--fiber-6);
+    --light: var(--paper);
+    --light-pace: 2.1s;
+    --light-delay: -1.2s;
+}
+
+.strands [data-strand='4'] {
+    --core: var(--fiber-2);
+    --light: var(--paper);
+    --light-pace: 2.8s;
+    --light-delay: -2.3s;
+}
+
+@keyframes travel {
+    to {
+        stroke-dashoffset: -45;
+    }
+}

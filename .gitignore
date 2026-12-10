@@ -1,23 +1,46 @@
-# Konfigurasi rahasia
+.DS_Store
+Thumbs.db
+
 .env
 .env.*
 !.env.example
-config/database.php
+/auth.json
 
-# File pengujian lokal
-test_db.php
+/vendor/
+/node_modules/
+/pnpm-lock.yaml
+/yarn.lock
 
-# Dependencies
-vendor/
-node_modules/
-
-# Editor
-.vscode/
-.idea/
-
-# Temporary files
 *.log
-*.tmp
-*.bak
-.DS_Store
-Thumbs.db
+.phpunit.cache/
+/.phpunit.result.cache
+_ide_helper.php
+.phpactor.json
+
+/.idea/
+/.vscode/
+/.cursor/
+/.fleet/
+/.nova/
+/.zed/
+
+.claude/
+/.codex
+CLAUDE.md
+/graphify-out/
+
+# storage/
+# !storage/app/public/
+/public/storage
+/public/build
+/public/hot
+/public/fonts-manifest.dev.json
+# /bootstrap/cache/
+
+Homestead.json
+Homestead.yaml
+Dockerfile
+docker-compose.yml
+docker/
+
+.github/

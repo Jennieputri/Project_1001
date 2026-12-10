@@ -1,0 +1,337 @@
+.home-hero {
+    display: grid;
+    grid-template-rows: auto clamp(10rem, 24dvh, 16rem);
+}
+
+.home-hero__join {
+    display: contents;
+}
+
+.home-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    min-height: var(--header-height);
+    padding: var(--space-3) var(--gutter);
+}
+
+.home-bar img {
+    width: auto;
+    height: 3.25rem;
+}
+
+.home-hero__reel {
+    display: block;
+    grid-row: 2;
+    width: 100%;
+    height: 100%;
+    background: var(--brand);
+}
+
+.join-form {
+    display: grid;
+    gap: var(--space-5);
+    width: 100%;
+    padding: var(--space-6) var(--gutter) var(--space-7);
+}
+
+.join-form__intro {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.join-form__intro h1 {
+    font-size: clamp(2.25rem, 0.4rem + 3.3vw, 4.25rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.035em;
+}
+
+.join-form__intro p {
+    max-width: 30ch;
+    font-size: var(--text-lead);
+    color: var(--slate);
+}
+
+.join-form .input {
+    min-height: 3.5rem;
+    text-align: center;
+}
+
+.join-form .input--code {
+    min-height: 5.5rem;
+    padding-inline: var(--space-4);
+    font-family: var(--font-code);
+    font-size: clamp(2.25rem, 9vw, 3.25rem);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    border: 2px solid var(--ink);
+}
+
+.join-form .input--code::placeholder {
+    color: #b9bfc5;
+}
+
+.join-form__rooms {
+    justify-self: start;
+}
+
+.open-rooms {
+    display: grid;
+    gap: var(--space-5);
+    padding: var(--space-6) var(--gutter) var(--space-8);
+    color: var(--paper);
+    background: var(--ink);
+}
+
+.open-rooms :focus-visible {
+    outline-color: var(--paper);
+}
+
+.open-rooms__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-5);
+}
+
+.open-rooms__head h2 {
+    font-size: var(--text-heading);
+}
+
+.open-rooms__empty {
+    max-width: 44ch;
+    font-size: var(--text-lead);
+}
+
+.board {
+    margin-inline: calc(-1 * var(--space-4));
+}
+
+.board li {
+    border-top: 1px solid rgb(255 255 255 / 0.22);
+
+    @media (prefers-reduced-motion: no-preference) {
+        animation: plug-in 520ms var(--ease-out) backwards;
+        animation-delay: var(--arrival-delay, 0ms);
+    }
+}
+
+.board__row {
+    display: grid;
+    grid-template:
+        'light code choose' auto
+        'light session session' auto
+        'light players players' auto
+        / auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-1) var(--space-4);
+    width: 100%;
+    padding: var(--space-4);
+    text-align: left;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    transition:
+        color var(--quick),
+        background-color var(--quick);
+}
+
+.board__light {
+    grid-area: light;
+    align-self: stretch;
+    width: 0.875rem;
+    min-height: 3rem;
+    background: var(--core);
+    border-radius: 4px;
+
+    @media (prefers-reduced-motion: no-preference) {
+        animation: waiting-light 1.8s ease-in-out infinite alternate;
+        animation-delay: var(--arrival-delay, 0ms);
+    }
+}
+
+.board__code {
+    grid-area: code;
+    font-family: var(--font-code);
+    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.board__session {
+    grid-area: session;
+    display: grid;
+    overflow-wrap: anywhere;
+}
+
+.board__session strong {
+    font-family: var(--font-display);
+    font-size: var(--text-lead);
+}
+
+.board__players {
+    grid-area: players;
+}
+
+.board__opened {
+    display: none;
+}
+
+.board__choose {
+    grid-area: choose;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-weight: 700;
+}
+
+@media (hover: hover) {
+    .board__row:hover {
+        color: var(--on-core);
+        background: var(--core);
+    }
+
+    .board__row:hover .board__light {
+        background: currentColor;
+        animation: none;
+    }
+}
+
+@keyframes waiting-light {
+    from {
+        scale: 1 0.45;
+    }
+}
+
+.sample {
+    display: grid;
+    gap: var(--space-6);
+    padding: var(--space-9) var(--gutter);
+    background: var(--mist);
+}
+
+.sample__intro {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+}
+
+.sample__intro h2,
+.about h2 {
+    font-size: var(--text-heading);
+}
+
+.sample__intro p,
+.about p {
+    max-width: 52ch;
+    color: var(--slate);
+}
+
+.core-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-2);
+}
+
+.core-legend li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: 600;
+}
+
+.sample__question {
+    display: grid;
+    gap: var(--space-5);
+}
+
+.sample__question h3 {
+    font-size: var(--text-title);
+}
+
+.sample__feedback {
+    min-height: 3.2em;
+    font-weight: 600;
+}
+
+.about {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-9) var(--gutter);
+}
+
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+    padding: var(--space-5) var(--gutter);
+    font-size: var(--text-small);
+    color: var(--paper);
+    background: var(--graphite);
+}
+
+@media (min-width: 60rem) {
+    .home-hero {
+        grid-template: minmax(max(42rem, calc(100dvh - 5.5rem)), auto) / 5fr 7fr;
+    }
+
+    .home-hero__join {
+        display: grid;
+        grid-template-rows: auto 1fr;
+    }
+
+    .home-hero__reel {
+        grid-row: 1;
+        grid-column: 2;
+        height: 0;
+        min-height: 100%;
+    }
+
+    .join-form {
+        align-self: center;
+        padding: var(--space-5) clamp(2.5rem, 5vw, 5.5rem) var(--space-7) var(--gutter);
+    }
+
+    .board__row {
+        grid-template: 'light code session players choose' auto / auto 11rem minmax(0, 1fr) 11rem auto;
+        gap: var(--space-5);
+    }
+
+    .sample {
+        grid-template-columns: 5fr 7fr;
+        gap: var(--space-8);
+    }
+
+    .about {
+        grid-template-columns: 5fr 7fr;
+        gap: var(--space-8);
+    }
+}
+
+@media (min-width: 60rem) and (max-width: 79.99rem) {
+    .sample .options {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-3);
+    }
+
+    .sample .option {
+        min-height: 4.75rem;
+    }
+}
+
+@media (min-width: 80rem) {
+    .board__row {
+        grid-template: 'light code session players opened choose' auto / auto 13rem minmax(0, 1fr) 13rem 13rem auto;
+    }
+
+    .board__opened {
+        grid-area: opened;
+        display: block;
+    }
+}

@@ -1,0 +1,60 @@
+:root {
+    --brand: #de0f19;
+    --brand-deep: #b00c14;
+    --brand-tint: #ffe9ea;
+
+    --ink: #1f2226;
+    --graphite: #2d3136;
+    --slate: #595f67;
+    --steel: #868d95;
+    --line: #d8dce0;
+    --mist: #f0f2f4;
+    --paper: #ffffff;
+
+    --signal: #007a72;
+    --signal-bright: #14d8c8;
+
+    --fiber-1: #0a6cff;
+    --fiber-2: #ff7a00;
+    --fiber-3: #00c45a;
+    --fiber-4: #ffcf00;
+    --fiber-5: #7b2ff7;
+    --fiber-6: #14d8c8;
+
+    --on-brand: #ffffff;
+    --on-brand-soft: #fff0f0;
+
+    --font-display: 'Red Hat Display Variable', 'Segoe UI', system-ui, sans-serif;
+    --font-text: 'Red Hat Text Variable', 'Segoe UI', system-ui, sans-serif;
+    --font-code: 'Red Hat Mono Variable', ui-monospace, 'SF Mono', monospace;
+
+    --text-small: 0.875rem;
+    --text-body: 1rem;
+    --text-lead: 1.125rem;
+    --text-title: 1.375rem;
+    --text-heading: clamp(1.625rem, 1.3rem + 1.3vw, 2.25rem);
+    --text-display: clamp(2.375rem, 1.5rem + 3.6vw, 4.25rem);
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4rem;
+    --space-9: 6rem;
+
+    --radius-control: 8px;
+    --radius-tile: 14px;
+
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-spring: cubic-bezier(0.34, 1.45, 0.5, 1);
+    --quick: 160ms;
+    --steady: 320ms;
+
+    --gutter: clamp(1rem, 4vw, 3.5rem);
+    --edge: max(var(--gutter), calc((100vw - 84rem) / 2));
+    --header-height: 4.5rem;
+    --strands-height: clamp(8rem, 12.5vw, 15rem);
+}

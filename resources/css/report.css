@@ -1,0 +1,415 @@
+.report-filters {
+    display: grid;
+    gap: var(--space-4);
+}
+
+.report-filters .segments {
+    justify-self: start;
+}
+
+.date-field {
+    position: relative;
+}
+
+.date-field .input {
+    padding-right: 3rem;
+    cursor: pointer;
+}
+
+.date-field .icon {
+    position: absolute;
+    top: 50%;
+    right: var(--space-4);
+    pointer-events: none;
+    translate: 0 -50%;
+}
+
+.air-datepicker {
+    --adp-font-family: var(--font-text);
+    --adp-font-size: var(--text-small);
+    --adp-width: 20rem;
+    --adp-padding: var(--space-2);
+    --adp-nav-height: 2.75rem;
+    --adp-nav-action-size: 2.75rem;
+    --adp-day-cell-height: 2.75rem;
+    --adp-month-cell-height: 3.25rem;
+    --adp-year-cell-height: 3.25rem;
+    --adp-border-radius: var(--radius-control);
+    --adp-cell-border-radius: var(--radius-control);
+    --adp-border-color: var(--ink);
+    --adp-border-color-inner: var(--line);
+    --adp-color: var(--ink);
+    --adp-color-secondary: var(--slate);
+    --adp-color-other-month: var(--steel);
+    --adp-color-disabled: var(--steel);
+    --adp-color-current-date: var(--brand);
+    --adp-day-name-color: var(--slate);
+    --adp-accent-color: var(--fiber-1);
+    --adp-background-color-hover: var(--mist);
+    --adp-background-color-active: var(--line);
+    --adp-cell-background-color-hover: var(--mist);
+    --adp-cell-background-color-selected: var(--fiber-1);
+    --adp-cell-background-color-selected-hover: var(--fiber-1);
+    --adp-cell-background-color-in-range: rgb(10 108 255 / 0.12);
+    --adp-cell-background-color-in-range-hover: rgb(10 108 255 / 0.22);
+    --adp-cell-border-color-in-range: var(--fiber-1);
+
+    border-width: 1.5px;
+    box-shadow: none;
+}
+
+.air-datepicker--pointer {
+    display: none;
+}
+
+.report-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius-tile);
+}
+
+.report-summary div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-5);
+    min-height: 8.5rem;
+    padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.report-summary dt {
+    font-weight: 600;
+}
+
+.report-summary dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 1.6rem + 2.2vw, 3.75rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+}
+
+.report-summary__score {
+    grid-column: 1 / -1;
+    color: var(--on-brand);
+    background: var(--brand);
+}
+
+.report-summary__score dd {
+    font-size: clamp(4rem, 3rem + 4vw, 7rem);
+}
+
+.report-summary__players {
+    color: var(--paper);
+    background: var(--fiber-1);
+}
+
+.report-summary__sessions {
+    color: var(--ink);
+    background: var(--fiber-4);
+}
+
+.report-summary__answers {
+    grid-column: 1 / -1;
+    color: var(--ink);
+    background: var(--fiber-6);
+}
+
+.report-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8) var(--space-7);
+    transition: opacity var(--quick);
+}
+
+[data-report][aria-busy='true'] .report-grid {
+    opacity: 0.45;
+}
+
+.report-chart h2 {
+    font-size: var(--text-title);
+}
+
+.report-chart > p {
+    margin-top: var(--space-1);
+    color: var(--slate);
+}
+
+.chart {
+    --series: var(--fiber-1);
+
+    position: relative;
+    min-height: 16.5rem;
+    margin-top: var(--space-2);
+}
+
+.chart[data-chart='score'] {
+    --series: var(--brand);
+}
+
+.chart__plot {
+    display: block;
+    max-width: 100%;
+    border-radius: var(--radius-control);
+    touch-action: pan-y;
+}
+
+.chart__grid,
+.chart__base {
+    stroke: var(--line);
+    stroke-width: 1;
+    shape-rendering: crispEdges;
+}
+
+.chart__base {
+    stroke: var(--steel);
+}
+
+.chart__crosshair {
+    stroke: var(--steel);
+    stroke-width: 1;
+    opacity: 0;
+}
+
+.chart__crosshair.is-visible {
+    opacity: 1;
+}
+
+.chart__tick {
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    fill: var(--slate);
+}
+
+.chart__value {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 800;
+    fill: var(--ink);
+}
+
+.chart__column {
+    fill: var(--series);
+    transform-box: fill-box;
+    transform-origin: bottom;
+}
+
+.chart__plot:has(.is-active) .chart__column:not(.is-active) {
+    opacity: 0.45;
+}
+
+.chart__area {
+    fill: var(--series);
+    opacity: 0.1;
+}
+
+.chart__line {
+    fill: none;
+    stroke: var(--series);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.chart__dot {
+    fill: var(--series);
+    stroke: var(--paper);
+    stroke-width: 2;
+}
+
+.chart__dot.is-active {
+    r: 8px;
+}
+
+.chart__readout {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    width: max-content;
+    max-width: 16rem;
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-small);
+    color: var(--paper);
+    pointer-events: none;
+    background: var(--ink);
+    border-radius: var(--radius-control);
+    translate: -50% -100%;
+}
+
+.chart__readout[hidden] {
+    display: none;
+}
+
+.chart__readout.is-below {
+    translate: -50% 2rem;
+}
+
+.chart__readout strong {
+    font-family: var(--font-display);
+    font-size: var(--text-lead);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .is-arriving .chart__column {
+        animation: column-grow 620ms var(--ease-out) calc(var(--order) * 420ms) backwards;
+    }
+
+    .is-arriving .chart__line {
+        stroke-dasharray: 1;
+        animation: line-draw 1100ms var(--ease-out) backwards;
+    }
+
+    .is-arriving .chart__area,
+    .is-arriving .chart__dot,
+    .is-arriving .chart__value {
+        animation: mark-appear 400ms linear 520ms backwards;
+    }
+
+    .meters__fill {
+        animation: meter-grow 700ms var(--ease-out) backwards;
+    }
+}
+
+@keyframes column-grow {
+    from {
+        scale: 1 0;
+    }
+}
+
+@keyframes line-draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+}
+
+@keyframes mark-appear {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes meter-grow {
+    from {
+        scale: 0 1;
+    }
+}
+
+.meters {
+    margin-top: var(--space-4);
+}
+
+.meters li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 3.5rem;
+    gap: var(--space-1) var(--space-4);
+    align-items: center;
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--line);
+}
+
+.meters__name {
+    grid-column: 1 / -1;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.meters__track {
+    height: 0.75rem;
+    overflow: hidden;
+    background: var(--brand-tint);
+    border-radius: 0 4px 4px 0;
+}
+
+.meters__fill {
+    display: block;
+    width: calc(var(--share) * 100%);
+    height: 100%;
+    background: var(--brand);
+    border-radius: 0 4px 4px 0;
+    transform-origin: left;
+}
+
+.meters strong {
+    font-family: var(--font-display);
+    font-size: var(--text-lead);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.meters__detail {
+    grid-column: 1 / -1;
+    font-size: var(--text-small);
+    color: var(--slate);
+}
+
+.report-table {
+    border-block: 1px solid var(--line);
+}
+
+.report-table summary {
+    min-height: 3rem;
+    padding-block: var(--space-3);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.report-table__scroll {
+    overflow-x: auto;
+}
+
+.report-table th,
+.report-table td {
+    padding: var(--space-2) var(--space-4) var(--space-2) 0;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    border-top: 1px solid var(--line);
+}
+
+.report-table th:first-child {
+    text-align: left;
+}
+
+.report-table tbody th {
+    font-weight: 400;
+}
+
+@media (min-width: 48rem) {
+    .report-filters {
+        grid-template-columns: 1fr 1fr;
+        align-items: end;
+    }
+
+    .report-filters .segments {
+        grid-column: 1 / -1;
+    }
+
+    .report-summary {
+        grid-template-columns: 5fr 3fr 2fr 3fr;
+    }
+
+    .report-summary__score,
+    .report-summary__answers {
+        grid-column: auto;
+    }
+}
+
+@media (min-width: 64rem) {
+    .report-filters {
+        grid-template-columns: 1fr 20rem 20rem;
+    }
+
+    .report-filters .segments {
+        grid-column: auto;
+    }
+
+    .report-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .report-table {
+        grid-column: 1 / -1;
+    }
+}

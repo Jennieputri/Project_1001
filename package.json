@@ -1,0 +1,21 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite"
+    },
+    "devDependencies": {
+        "laravel-vite-plugin": "^3.1",
+        "vite": "^8.0.0"
+    },
+    "dependencies": {
+        "@fontsource-variable/red-hat-display": "^5.3.1",
+        "@fontsource-variable/red-hat-mono": "^5.3.1",
+        "@fontsource-variable/red-hat-text": "^5.3.1",
+        "air-datepicker": "^3.6.0",
+        "jquery": "^4.1.0",
+        "select2": "^4.2.0"
+    }
+}
