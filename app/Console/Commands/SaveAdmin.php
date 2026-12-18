@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
@@ -35,7 +36,7 @@ class SaveAdmin extends Command
         $admin = User::firstOrNew(['username' => $username]);
         $admin->name = $this->option('name') ?? $admin->name ?? $username;
         $admin->password = $newPassword;
-        $admin->role = 'admin';
+        $admin->role = UserRole::Admin;
         $admin->save();
 
         $this->components->info("Akun {$username} siap dipakai.");

@@ -85,7 +85,8 @@ class QuestionTemplateTest extends TestCase
             $this->getJson($listing)->assertOk()->assertJsonPath('rows.0.creator', 'Dibuat oleh Rina Operasional');
         }
 
-        $this->actingAs($otherAdmin)->putJson("/ajax/admin/templates/{$template->id}", ['name' => 'Template Rina Baru'])->assertOk();
+        $this->app['session']->invalidate();
+        $this->actingAs($otherAdmin)->withPageToken()->putJson("/ajax/admin/templates/{$template->id}", ['name' => 'Template Rina Baru'])->assertOk();
         $this->assertSame($creator->id, $template->fresh()->created_by);
 
         $creator->delete();

@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\QuestionController;
 use App\Http\Controllers\Admin\QuestionTemplateController;
 use App\Http\Controllers\Admin\RoomDataController;
 use App\Http\Controllers\Admin\RoomPageController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Player\JoinController;
 use App\Http\Controllers\Player\OpenRoomController;
 use App\Http\Controllers\Player\PlayDataController;
@@ -32,7 +33,7 @@ Route::prefix('admin')->name('admin.')->group(function (): void
         Route::post('/login', [LoginController::class, 'store'])->name('login.store');
     });
 
-    Route::middleware('auth')->group(function (): void
+    Route::middleware(['auth', 'auth.session'])->group(function (): void
     {
         Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
         Route::get('/', DashboardController::class)->name('dashboard');
@@ -41,6 +42,7 @@ Route::prefix('admin')->name('admin.')->group(function (): void
         Route::get('/report', [LearningReportController::class, 'page'])->name('report');
         Route::get('/rooms/{room}', [RoomPageController::class, 'show'])->name('rooms.show');
         Route::get('/rooms/{room}/export', [RoomPageController::class, 'export'])->middleware('throttle:export')->name('rooms.export');
+        Route::get('/users', [UserController::class, 'page'])->can('manage-users')->name('users.index');
     });
 });
 
@@ -57,7 +59,7 @@ Route::prefix('ajax')->middleware('data.guard')->name('ajax.')->group(function (
         Route::get('/standing', [PlayDataController::class, 'standing'])->name('standing');
     });
 
-    Route::middleware(['auth', 'throttle:data'])->prefix('admin')->name('admin.')->group(function (): void
+    Route::middleware(['auth', 'auth.session', 'throttle:data'])->prefix('admin')->name('admin.')->group(function (): void
     {
         Route::get('/rooms', [RoomDataController::class, 'index'])->name('rooms.index');
         Route::post('/rooms', [RoomDataController::class, 'store'])->name('rooms.store');
@@ -77,5 +79,13 @@ Route::prefix('ajax')->middleware('data.guard')->name('ajax.')->group(function (
 
         Route::put('/questions/{question}', [QuestionController::class, 'update'])->name('questions.update');
         Route::delete('/questions/{question}', [QuestionController::class, 'destroy'])->name('questions.destroy');
+
+        Route::middleware('can:manage-users')->group(function (): void
+        {
+            Route::get('/users', [UserController::class, 'index'])->name('users.index');
+            Route::post('/users', [UserController::class, 'store'])->name('users.store');
+            Route::put('/users/{user:username}', [UserController::class, 'update'])->name('users.update');
+            Route::delete('/users/{user:username}', [UserController::class, 'destroy'])->name('users.destroy');
+        });
     });
 });

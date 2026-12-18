@@ -38,7 +38,6 @@ class LoginController extends Controller
         $credentials = [
             'username' => $username,
             'password' => $request->string('password')->toString(),
-            'role' => 'admin',
         ];
 
         if (! Auth::attempt($credentials))

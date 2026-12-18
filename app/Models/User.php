@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\UserRole;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -17,10 +18,16 @@ class User extends Authenticatable
 
     protected $rememberTokenName = '';
 
+    public function isAdmin(): bool
+    {
+        return $this->role === UserRole::Admin;
+    }
+
     protected function casts(): array
     {
         return [
             'password' => 'hashed',
+            'role' => UserRole::class,
         ];
     }
 }

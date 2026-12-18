@@ -18,6 +18,7 @@ export default defineConfig({
                 'resources/js/pages/admin-results.js',
                 'resources/js/pages/admin-login.js',
                 'resources/js/pages/admin-report.js',
+                'resources/js/pages/admin-users.js',
             ],
             refresh: true,
         }),

@@ -20,12 +20,14 @@ class AdminLoginTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_editor_role_cannot_enter(): void
+    public function test_editor_can_enter_but_cannot_manage_users(): void
     {
         User::factory()->create(['username' => 'penulis', 'role' => 'editor']);
 
-        $this->post('/admin/login', ['username' => 'penulis', 'password' => 'password'])->assertSessionHasErrors('username');
-        $this->assertGuest();
+        $this->post('/admin/login', ['username' => 'penulis', 'password' => 'password'])->assertRedirect('/admin');
+        $this->assertAuthenticated();
+        $this->get('/admin/users')->assertForbidden();
+        $this->get('/admin')->assertOk()->assertDontSee('Kelola user');
     }
 
     public function test_repeated_failures_lock_the_username_even_with_correct_password(): void
